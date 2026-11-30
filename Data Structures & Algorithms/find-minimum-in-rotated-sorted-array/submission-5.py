@@ -1,0 +1,15 @@
+class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        l, r = 0, len(nums) - 1
+        res = nums[0]
+        while l < r:
+            if nums[l] < nums[r]:
+                res = min(res, nums[l])
+                break
+            
+            mid = (l + r) // 2
+            if nums[mid] > nums[r]:
+                l = mid + 1   # min is to the right of mid
+            else:
+                r = mid       # min is at mid or to its left
+        return nums[l]
